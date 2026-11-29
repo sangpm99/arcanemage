@@ -167,13 +167,9 @@ export default {
         ],
       },
       summon: {
-        title: "Summoning the Apothecary",
+        title: "Finding the Apothecary",
         caption: "Seer's Hut",
-        points: [
-          "She is not on the map by default.",
-          'Build a "Seer\'s Hut": 4 Boards + 3 Cut Stone + 4 Volt Goat Horns.',
-          "Requires the Alchemy Engine, in the Structures tab.",
-        ],
+        points: ["She appears in the Pig Village.", "She goes to sleep at night."],
       },
       quests: {
         title: "Quests",

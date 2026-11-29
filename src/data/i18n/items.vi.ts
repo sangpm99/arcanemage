@@ -123,7 +123,7 @@ export default {
     name: "Ma thạch",
     desc: "Nguyên liệu ma thuật dùng để chế tạo trang bị, nấu thuốc và sạc Ngọc chổi.",
     source:
-      "Rơi ra khi giết miniboss, boss, quái thường vào đêm trăng máu hoặc trong hầm ngục.",
+      "Rơi ra khi giết miniboss, boss, quái thường vào đêm trăng máu hoặc trong hầm ngục. Và có tỉ lệ 50% rơi ra khi giết quái đội mũ phép thuật",
   },
   "magic-cauldron": {
     name: "Vạc ma thuật",

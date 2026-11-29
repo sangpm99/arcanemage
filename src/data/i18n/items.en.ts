@@ -123,7 +123,7 @@ export default {
     name: "Mana Stone",
     desc: "A magical material used to craft gear, brew potions and recharge the Broom Orb.",
     source:
-      "Dropped by minibosses, bosses, regular monsters during a blood moon, and in dungeons.",
+      "Dropped by minibosses, bosses, regular monsters during a blood moon, and in dungeons. Also has a 50% chance to drop from monsters wearing a magic hat.",
   },
   "magic-cauldron": {
     name: "Magic Cauldron",

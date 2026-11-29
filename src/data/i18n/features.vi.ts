@@ -104,7 +104,8 @@ export default {
         foods: ["Fish Morsel", "Fish (sống / nướng / khô)"],
       },
       mothling: {
-        skill: "Mọc 5 cây Lesser Glow Berry đã ra quả quanh thú, tồn tại 20 giây.",
+        skill:
+          "Mọc 5 cây Lesser Glow Berry đã ra quả quanh thú, tồn tại 20 giây.",
         foods: ["Light Bulb", "Moon Shroom"],
       },
       vargling: {
@@ -170,13 +171,9 @@ export default {
         ],
       },
       summon: {
-        title: "Gọi Dược sư",
+        title: "Tìm Dược sư",
         caption: "Nhà tiên tri",
-        points: [
-          "Bà không có sẵn trên bản đồ.",
-          'Phải xây "Nhà tiên tri": 4 Ván gỗ + 3 Đá cắt + 4 Sừng dê điện.',
-          "Cần Alchemy Engine, ở tab Công trình.",
-        ],
+        points: ["Bà xuất hiện tại làng heo.", "Ban đêm bà sẽ đi ngủ."],
       },
       quests: {
         title: "Nhiệm vụ",

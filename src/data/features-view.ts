@@ -44,6 +44,12 @@ export type FeaturePotion = ItemRef & {
   effect: string;
 };
 
+/** Món NPC bán: giá (nguyên liệu + số lượng) và mô tả lấy từ trang Vật phẩm */
+export type FeatureWare = ItemRef & {
+  desc: string;
+  cost: (ItemRef & { qty: number })[];
+};
+
 export type Feature = {
   id: string;
   title: string;
@@ -61,6 +67,7 @@ export type Feature = {
   quests: FeatureQuest[];
   shop: { item: ItemRef; price: number }[];
   potions: FeaturePotion[];
+  wares: FeatureWare[];
 };
 
 const dict: Record<Locale, FeatureMessages> = { vi, en };
@@ -154,6 +161,19 @@ export function getFeatures(locale: Locale): Feature[] {
         price: s.price,
       })),
       potions: sections.some((s) => s.block === "potions") ? potions : [],
+      wares: (base.wares ?? []).map((id) => {
+        const item = itemById.get(id);
+        if (!item) throw new Error(`[features] Không tìm thấy vật phẩm "${id}"`);
+        return {
+          ...toRef(item),
+          desc: item.desc,
+          cost: (item.recipe?.ingredients ?? []).flatMap((ing) =>
+            ing.type === "item" || ing.type === "material"
+              ? [{ ...toRef(ing), qty: ing.qty ?? 1 }]
+              : []
+          ),
+        };
+      }),
     };
   });
 }

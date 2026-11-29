@@ -8,13 +8,14 @@ import type { FeatureBase } from "@/data/features";
 import ItemArt from "@/components/items/ItemArt";
 import { StoryIcon } from "@/components/story/StoryIcon";
 import { FeatureIcon, TONE_CLASS } from "./FeatureIcon";
-import FeatureSections from "./FeatureSections";
+import FeatureSections, { SectionBox } from "./FeatureSections";
 
 const CATEGORY_ICON = {
   worldEvent: "calendar",
   pve: "swords",
   companion: "paw",
   alchemy: "flask",
+  smithy: "anvil",
 } as const;
 
 /** Cảnh thay thế + màu icon khi chưa có ảnh */
@@ -218,45 +219,59 @@ export default function FeatureCard({
               </p>
 
               {/* Các ô hiệu ứng */}
-              <ul
-                className={`mt-5 grid grid-cols-2 gap-2.5 [&>li:last-child:nth-child(odd)]:max-sm:col-span-2 ${
-                  feature.pets.length > 0
-                    ? "max-sm:grid-cols-1"
-                    : "sm:grid-cols-[repeat(auto-fit,minmax(112px,1fr))]"
-                }`}
-              >
-                {feature.perks.map((perk) => {
-                  const body = (
-                    <>
-                      <FeatureIcon
-                        name={perk.icon}
-                        className={`mx-auto size-9 drop-shadow-[0_0_8px_currentColor] transition-transform duration-300 group-hover/perk:-translate-y-0.5 group-hover/perk:scale-110 ${TONE_CLASS[perk.tone]}`}
-                      />
-                      <span className="mt-2 block text-[13px] font-bold leading-snug text-[#f8cf6a]">
-                        {perk.title}
-                      </span>
-                      <span className="mt-1 block text-xs leading-snug text-slate-400">
-                        {perk.desc}
-                      </span>
-                    </>
-                  );
-                  return (
-                    <li key={perk.id}>
-                      {perk.href ? (
-                        <Link
-                          href={perk.href}
-                          title={t("viewItem")}
-                          className="perk-tile group/perk"
-                        >
-                          {body}
-                        </Link>
-                      ) : (
-                        <div className="perk-tile group/perk">{body}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+              {feature.perks.length > 0 && (
+                <ul
+                  className={`mt-5 grid grid-cols-2 gap-2.5 [&>li:last-child:nth-child(odd)]:max-sm:col-span-2 ${
+                    feature.pets.length > 0
+                      ? "max-sm:grid-cols-1"
+                      : "sm:grid-cols-[repeat(auto-fit,minmax(112px,1fr))]"
+                  }`}
+                >
+                  {feature.perks.map((perk) => {
+                    const body = (
+                      <>
+                        <FeatureIcon
+                          name={perk.icon}
+                          className={`mx-auto size-9 drop-shadow-[0_0_8px_currentColor] transition-transform duration-300 group-hover/perk:-translate-y-0.5 group-hover/perk:scale-110 ${TONE_CLASS[perk.tone]}`}
+                        />
+                        <span className="mt-2 block text-[13px] font-bold leading-snug text-[#f8cf6a]">
+                          {perk.title}
+                        </span>
+                        <span className="mt-1 block text-xs leading-snug text-slate-400">
+                          {perk.desc}
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li key={perk.id}>
+                        {perk.href ? (
+                          <Link
+                            href={perk.href}
+                            title={t("viewItem")}
+                            className="perk-tile group/perk"
+                          >
+                            {body}
+                          </Link>
+                        ) : (
+                          <div className="perk-tile group/perk">{body}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+
+              {/* Khối đặt cạnh ảnh minh họa (ví dụ "Ở đâu" của Thợ rèn) */}
+              {feature.sections
+                .filter((s) => s.hero)
+                .map((s) => (
+                  <SectionBox
+                    key={s.id}
+                    feature={feature}
+                    section={s}
+                    className="mt-5"
+                  />
+                ))}
             </div>
           </div>
 

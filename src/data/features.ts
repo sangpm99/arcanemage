@@ -15,6 +15,7 @@ export const FEATURE_CATEGORIES = [
   "pve",
   "companion",
   "alchemy",
+  "smithy",
 ] as const;
 export type FeatureCategory = (typeof FEATURE_CATEGORIES)[number];
 
@@ -51,7 +52,11 @@ export type FeatureIconName =
   | "shield"
   | "feather"
   | "brain"
-  | "drop";
+  | "drop"
+  | "anvil"
+  | "pin"
+  | "cart"
+  | "info";
 
 /** Màu icon của từng ô hiệu ứng */
 export type Tone = "red" | "orange" | "blue" | "green" | "purple" | "gold";
@@ -77,16 +82,20 @@ export type Pet = {
 /**
  * Khối quy tắc dạng gạch đầu dòng.
  * - image: ảnh nhỏ bên phải (tên file trên R2, không đuôi), chưa có ảnh thì hiện icon
- * - block: nội dung đặc biệt sau gạch đầu dòng (bảng nhiệm vụ, cửa hàng, bảng thuốc)
+ * - block: nội dung đặc biệt sau gạch đầu dòng
+ *   (quests: bảng nhiệm vụ · shop: danh sách giá Ma thạch · potions: bảng thuốc
+ *    · wares: thẻ món hàng kèm giá · wareInfo: mô tả món hàng)
  * - span: "tall" chiếm 2 hàng, "full" chiếm cả chiều ngang
+ * - hero: đặt khối ở cột bên phải ảnh minh họa (thay cho các ô hiệu ứng)
  */
 export type FeatureSection = {
   id: string;
   icon: FeatureIconName;
   tone: Tone;
   image?: string;
-  block?: "quests" | "shop" | "potions";
+  block?: "quests" | "shop" | "potions" | "wares" | "wareInfo";
   span?: "tall" | "full";
+  hero?: boolean;
 };
 
 /** Nhiệm vụ của Dược sư: hoàn thành → mở khóa thuốc `reward` */
@@ -114,6 +123,8 @@ export type FeatureBase = {
   sectionCols?: 2 | 3;
   quests?: readonly Quest[];
   shop?: readonly ShopEntry[];
+  /** món NPC bán: giá + mô tả lấy từ trang Vật phẩm (công thức kind "buy") */
+  wares?: readonly ItemId[];
 };
 
 /* Thứ tự trong mảng = thứ tự hiển thị */
@@ -226,6 +237,20 @@ export const features = [
       { item: "arcane-elixir", price: 20 },
       { item: "warding-elixir", price: 20 },
     ],
+  },
+  {
+    id: "blacksmith",
+    icon: "anvil",
+    category: "smithy",
+    theme: "blood",
+    perks: [],
+    sectionCols: 2,
+    sections: [
+      { id: "where", icon: "pin", tone: "gold", image: "blacksmith-house", hero: true },
+      { id: "shop", icon: "cart", tone: "gold", block: "wares" },
+      { id: "info", icon: "info", tone: "gold", image: "ink-tree", block: "wareInfo" },
+    ],
+    wares: ["ink-bucket"],
   },
 ] as const satisfies readonly FeatureBase[];
 

@@ -239,4 +239,21 @@ export default {
       },
     },
   },
+  blacksmith: {
+    title: "Thợ rèn",
+    tagline: "NPC bán hàng tại Làng heo",
+    desc: "Thợ rèn là NPC bán hàng tại Làng heo, chuyên cung cấp các vật phẩm rèn luyện. Mang Ma thạch và nguyên liệu đến để mua những dụng cụ hữu ích.",
+    perks: {},
+    sections: {
+      where: {
+        title: "Ở đâu",
+        points: [
+          "Trong gian phòng bên trong Blacksmith House.",
+          "Làng heo nằm cạnh Pig King trên mặt đất.",
+        ],
+      },
+      shop: { title: "Cửa hàng", badge: "Lò rèn", points: ["Hàng bán:"] },
+      info: { title: "Thông tin món hàng", points: [] },
+    },
+  },
 } satisfies FeatureMessages;

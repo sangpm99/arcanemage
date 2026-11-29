@@ -235,6 +235,36 @@ const PATHS: Record<FeatureIconName, React.ReactNode> = {
   drop: (
     <path {...soft} d="M12 2.5s7 7.3 7 12.5a7 7 0 0 1-14 0c0-5.2 7-12.5 7-12.5z" />
   ),
+  /* đe thợ rèn */
+  anvil: (
+    <>
+      <path {...soft} d="M2 6h15c0 3 2 4.5 5 4.5V12c-3 0-6 1-8 3H9c-1.5-2-4-3-7-3.5z" />
+      <path d="M10 15l-1.5 4h8L15 15M6.5 19h12" />
+    </>
+  ),
+  pin: (
+    <>
+      <path
+        {...soft}
+        d="M12 22s7.5-6.5 7.5-12.5a7.5 7.5 0 0 0-15 0C4.5 15.5 12 22 12 22z"
+      />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </>
+  ),
+  cart: (
+    <>
+      <path {...soft} d="M5.5 6H21l-2 8H7.5z" />
+      <path d="M2 3h2.5l3 11h11.5" />
+      <circle cx="9" cy="19" r="1.6" />
+      <circle cx="17" cy="19" r="1.6" />
+    </>
+  ),
+  info: (
+    <>
+      <circle {...soft} cx="12" cy="12" r="9.5" />
+      <path d="M12 11v6M12 7.5v.01" />
+    </>
+  ),
 };
 
 /** Màu + quầng sáng theo tông của ô hiệu ứng */

@@ -11,6 +11,8 @@ export type SectionText = {
   points: string[];
   /** nhãn dưới ảnh nhỏ của khối (nếu có ảnh) */
   caption?: string;
+  /** nhãn nhỏ cạnh tiêu đề khối, ví dụ "Lò rèn" */
+  badge?: string;
 };
 export type QuestText = {
   name: string;

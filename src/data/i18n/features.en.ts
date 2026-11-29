@@ -238,4 +238,21 @@ export default {
       },
     },
   },
+  blacksmith: {
+    title: "Blacksmith",
+    tagline: "A merchant NPC in the Pig Village",
+    desc: "The Blacksmith is a merchant NPC in the Pig Village who supplies forged goods. Bring Mana Stones and materials to buy useful tools.",
+    perks: {},
+    sections: {
+      where: {
+        title: "Where to find",
+        points: [
+          "In a room inside the Blacksmith House.",
+          "The Pig Village is next to the Pig King on the surface.",
+        ],
+      },
+      shop: { title: "Shop", badge: "Smithy", points: ["For sale:"] },
+      info: { title: "Item details", points: [] },
+    },
+  },
 } satisfies FeatureMessages;

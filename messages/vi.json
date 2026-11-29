@@ -52,13 +52,15 @@
       "craft": "Công thức chế tạo",
       "upgrade": "Nguyên liệu nâng cấp",
       "apply": "Cách nâng cấp",
-      "brew": "Công thức nấu"
+      "brew": "Công thức nấu",
+      "buy": "Giá mua"
     },
     "station": {
       "craft": "Mở khóa tại",
       "upgrade": "Nâng cấp tại",
       "apply": "Dùng tại",
-      "brew": "Nấu tại"
+      "brew": "Nấu tại",
+      "buy": "Mua tại"
     },
     "or": "hoặc",
     "hpCost": "{qty} máu",
@@ -87,7 +89,8 @@
       "worldEvent": "Sự kiện thế giới",
       "pve": "Hoạt động PvE",
       "companion": "Đồng hành",
-      "alchemy": "Hệ thống / Dược thuật"
+      "alchemy": "Hệ thống / Dược thuật",
+      "smithy": "NPC / Lò rèn"
     },
     "expand": "Mở rộng",
     "collapse": "Thu gọn",
@@ -105,7 +108,8 @@
     "colRecipe": "Công thức",
     "colYield": "Ra",
     "colEffect": "Tác dụng",
-    "pricePerBottle": "{n} Ma thạch / bình"
+    "pricePerBottle": "{n} Ma thạch / bình",
+    "price": "Giá"
   },
   "Story": {
     "eyebrow": "ArcaneMage Wiki",

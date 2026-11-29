@@ -133,6 +133,11 @@ export default {
       "Wrong recipe or a locked potion: the cauldron explodes for -10 health within a radius of 4, without destroying structures",
     ],
   },
+  "ink-bucket": {
+    name: "Ink Bucket",
+    desc: "Attach it to an Ink Tree to collect ink.",
+    source: "Bought from the Blacksmith in the Pig Village.",
+  },
   "ancient-seed": {
     name: "Ancient Seed",
     desc: "Plant it to grow an Ancient Tree.",

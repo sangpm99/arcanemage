@@ -18,9 +18,10 @@ const SPAN: Record<NonNullable<Section["span"]>, string> = {
 const headCell =
   "text-[11px] font-semibold uppercase tracking-wider text-[#f5c46b]/80";
 
-/** Các khối quy tắc ở cuối thẻ tính năng */
+/** Các khối quy tắc ở cuối thẻ tính năng (khối `hero` nằm cạnh ảnh, không ở đây) */
 export default function FeatureSections({ feature }: { feature: Feature }) {
-  if (feature.sections.length === 0) return null;
+  const sections = feature.sections.filter((s) => !s.hero);
+  if (sections.length === 0) return null;
 
   return (
     <div
@@ -28,55 +29,187 @@ export default function FeatureSections({ feature }: { feature: Feature }) {
         feature.sectionCols === 2 ? "xl:grid-cols-2" : "md:grid-cols-3"
       }`}
     >
-      {feature.sections.map((s) => (
-        <section
+      {sections.map((s) => (
+        <SectionBox
           key={s.id}
-          className={`rounded-xl border border-white/10 bg-black/25 p-4 ${s.span ? SPAN[s.span] : ""}`}
-        >
-          <h3 className="flex items-center gap-2.5 font-bold text-[#f8cf6a]">
-            <FeatureIcon
-              name={s.icon}
-              className={`size-6 shrink-0 drop-shadow-[0_0_6px_currentColor] ${TONE_CLASS[s.tone]}`}
-            />
-            {s.title}
-          </h3>
+          feature={feature}
+          section={s}
+          className={s.span ? SPAN[s.span] : ""}
+        />
+      ))}
+    </div>
+  );
+}
 
-          <div className="flex items-start gap-4">
-            {s.points.length > 0 && (
-              <ul className="mt-3 grid flex-1 gap-2 text-[13px] leading-relaxed text-slate-300">
-                {s.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2">
-                    <span aria-hidden className="text-[#f5c46b]">
-                      ✦
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {s.image && (
-              <figure className="mt-3 w-24 shrink-0 sm:w-28">
-                <ItemArt
-                  src={s.image}
-                  alt={s.caption ?? s.title}
-                  fallbackIcon="sparkle"
-                  className="w-full"
-                />
-                {s.caption && (
-                  <figcaption className="mt-2 rounded-md border border-[#d9a441]/40 bg-black/40 px-1.5 py-0.5 text-center text-[11px] font-semibold text-[#f8cf6a]">
-                    {s.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-          </div>
+/** Một khối: tiêu đề (+ nhãn), gạch đầu dòng, nội dung đặc biệt, ảnh nhỏ bên phải */
+export function SectionBox({
+  feature,
+  section: s,
+  className = "",
+}: {
+  feature: Feature;
+  section: Section;
+  className?: string;
+}) {
+  return (
+    <section
+      className={`rounded-xl border border-white/10 bg-black/25 p-4 ${className}`}
+    >
+      <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-bold text-[#f8cf6a]">
+        <FeatureIcon
+          name={s.icon}
+          className={`size-6 shrink-0 drop-shadow-[0_0_6px_currentColor] ${TONE_CLASS[s.tone]}`}
+        />
+        {s.title}
+        {s.badge && (
+          <span className="rounded-lg border border-violet-400/40 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-100">
+            {s.badge}
+          </span>
+        )}
+      </h3>
+
+      {/* Có cả thẻ nội dung lẫn ảnh → mobile xếp ảnh xuống dưới cho đỡ chật */}
+      <div
+        className={`flex items-start gap-4 ${s.block && s.image ? "max-sm:flex-col" : ""}`}
+      >
+        <div className="min-w-0 flex-1 max-sm:w-full">
+          {s.points.length > 0 && (
+            <ul className="mt-3 grid gap-2 text-[13px] leading-relaxed text-slate-300">
+              {s.points.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <span aria-hidden className="text-[#f5c46b]">
+                    ✦
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
 
           {s.block === "quests" && <QuestTables quests={feature.quests} />}
           {s.block === "shop" && <Shop shop={feature.shop} />}
           {s.block === "potions" && <PotionTable potions={feature.potions} />}
-        </section>
+          {s.block === "wares" && <Wares wares={feature.wares} />}
+          {s.block === "wareInfo" && <WareInfo wares={feature.wares} />}
+        </div>
+
+        {s.image && (
+          <figure className="mt-3 w-24 shrink-0 sm:w-32">
+            <ItemArt
+              src={s.image}
+              alt={s.caption ?? s.title}
+              fallbackIcon="sparkle"
+              className="w-full"
+            />
+            {s.caption && (
+              <figcaption className="mt-2 rounded-md border border-[#d9a441]/40 bg-black/40 px-1.5 py-0.5 text-center text-[11px] font-semibold text-[#f8cf6a]">
+                {s.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Thẻ món hàng: ảnh lớn, tên, giá dạng icon nguyên liệu + số lượng */
+function Wares({ wares }: { wares: Feature["wares"] }) {
+  const t = useTranslations("Features");
+  return (
+    <ul className="mt-3 grid gap-3">
+      {wares.map((w) => (
+        <li
+          key={w.id}
+          className="flex flex-wrap items-center gap-4 rounded-xl border border-[#d9a441]/25 bg-black/25 p-3"
+        >
+          <Link
+            href={`/items#${w.id}`}
+            title={t("viewItem")}
+            className="group/ware flex min-w-0 flex-1 basis-40 items-center gap-3"
+          >
+            <ItemArt
+              src={w.image}
+              alt={w.name}
+              fallbackIcon="general"
+              className="w-20 shrink-0"
+            />
+            <span className="text-lg font-bold leading-snug text-[#f8cf6a] group-hover/ware:underline">
+              {w.name}
+            </span>
+          </Link>
+
+          <ul
+            aria-label={t("price")}
+            className="flex flex-wrap items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-2"
+          >
+            {w.cost.map((c) => {
+              const body = (
+                <>
+                  <span className="relative block">
+                    <ItemArt
+                      src={c.image}
+                      alt={c.name}
+                      fallbackIcon="sparkle"
+                      className="w-11"
+                    />
+                    <span className="absolute -bottom-1.5 -right-1.5 z-10 rounded-md border border-[#d9a441]/70 bg-[#160e2a] px-1.5 text-[11px] font-bold leading-5 text-amber-100 shadow">
+                      ×{c.qty}
+                    </span>
+                  </span>
+                  <span className="mt-1.5 w-16 text-center text-[11px] leading-tight text-slate-300">
+                    {c.name}
+                  </span>
+                </>
+              );
+              return (
+                <li key={c.id}>
+                  {/* Vật phẩm trong wiki (có category) → bấm vào được */}
+                  {c.category ? (
+                    <Link
+                      href={`/items#${c.id}`}
+                      title={t("viewItem")}
+                      className="flex flex-col items-center transition-transform hover:-translate-y-0.5"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="flex flex-col items-center">{body}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </li>
       ))}
-    </div>
+    </ul>
+  );
+}
+
+/** Mô tả công dụng từng món hàng */
+function WareInfo({ wares }: { wares: Feature["wares"] }) {
+  return (
+    <ul className="mt-3 grid gap-3">
+      {wares.map((w) => (
+        <li
+          key={w.id}
+          className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-3"
+        >
+          <ItemArt
+            src={w.image}
+            alt=""
+            fallbackIcon="general"
+            className="w-14 shrink-0"
+          />
+          <div className="min-w-0">
+            <p className="font-bold text-[#f8cf6a]">{w.name}</p>
+            <p className="mt-1 text-[13px] italic leading-relaxed text-slate-300">
+              “{w.desc}”
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -75,9 +75,9 @@ export type Ingredient =
 export type Recipe = {
   /**
    * craft: chế tạo · upgrade: nâng cấp trong trạm · apply: dùng vật phẩm lên đồ
-   * · brew: nấu thuốc
+   * · brew: nấu thuốc · buy: mua từ NPC (ingredients = giá)
    */
-  kind: "craft" | "upgrade" | "apply" | "brew";
+  kind: "craft" | "upgrade" | "apply" | "brew" | "buy";
   /** nhiều trạm = chọn 1 trong các trạm ("hoặc") */
   stations?: StationId[];
   /** trạm là một vật phẩm trong wiki (bấm vào được), ví dụ Vạc ma thuật */
@@ -472,6 +472,18 @@ export const items = [
         { material: "cut-stone", qty: 3 },
         { material: "gold-nugget", qty: 2 },
         { item: "mana-stone", qty: 3 },
+      ],
+    },
+  },
+  {
+    id: "ink-bucket",
+    category: "general",
+    recipe: {
+      kind: "buy",
+      ingredients: [
+        { item: "mana-stone", qty: 2 },
+        { material: "cut-stone", qty: 3 },
+        { material: "flint", qty: 3 },
       ],
     },
   },

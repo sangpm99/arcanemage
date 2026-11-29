@@ -169,7 +169,7 @@ export default {
       summon: {
         title: "Finding the Apothecary",
         caption: "Seer's Hut",
-        points: ["She appears in the Pig Village.", "She goes to sleep at night."],
+        points: ["She appears in the Pig Village."],
       },
       quests: {
         title: "Quests",

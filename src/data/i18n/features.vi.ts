@@ -173,7 +173,7 @@ export default {
       summon: {
         title: "Tìm Dược sư",
         caption: "Nhà tiên tri",
-        points: ["Bà xuất hiện tại làng heo.", "Ban đêm bà sẽ đi ngủ."],
+        points: ["Bà xuất hiện tại làng heo."],
       },
       quests: {
         title: "Nhiệm vụ",

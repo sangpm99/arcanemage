@@ -109,7 +109,8 @@
     "colYield": "Ra",
     "colEffect": "Tác dụng",
     "pricePerBottle": "{n} Ma thạch / bình",
-    "price": "Giá"
+    "price": "Giá",
+    "pricePerPiece": "{n} Ma thạch / cái"
   },
   "Story": {
     "eyebrow": "ArcaneMage Wiki",

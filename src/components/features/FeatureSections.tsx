@@ -3,7 +3,9 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Feature, FeatureQuest } from "@/data/features-view";
+import type { ItemRef } from "@/data/items-view";
 import ItemArt from "@/components/items/ItemArt";
+import { CATEGORY_ICON } from "@/components/items/icons";
 import { FeatureIcon, TONE_CLASS } from "./FeatureIcon";
 
 type Section = Feature["sections"][number];
@@ -219,7 +221,7 @@ function PotionLink({
   className = "",
   children,
 }: {
-  item: { id: string; name: string; image: string };
+  item: ItemRef;
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -233,7 +235,7 @@ function PotionLink({
       <ItemArt
         src={item.image}
         alt=""
-        fallbackIcon="potion"
+        fallbackIcon={item.category ? CATEGORY_ICON[item.category] : "potion"}
         className="w-8 shrink-0"
       />
       <span className="min-w-0 underline-offset-2 group-hover/link:underline">
@@ -304,7 +306,13 @@ function Shop({ shop }: { shop: Feature["shop"] }) {
         <li key={s.item.id} className="flex flex-wrap items-center gap-x-2">
           <PotionLink item={s.item} className="font-bold text-[#f8cf6a]" />
           <span className="text-slate-300">
-            — {t("pricePerBottle", { n: s.price })}
+            {/* Thuốc tính theo bình, món khác (ví dụ túi) tính theo cái */}—{" "}
+            {t(
+              s.item.category === "potion" ? "pricePerBottle" : "pricePerPiece",
+              {
+                n: s.price,
+              }
+            )}
           </span>
         </li>
       ))}

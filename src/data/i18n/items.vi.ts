@@ -138,6 +138,11 @@ export default {
     desc: "Gắn lên Ink Tree để hứng mực.",
     source: "Mua từ Thợ rèn ở Làng heo.",
   },
+  "potion-bag": {
+    name: "Túi dược phẩm",
+    desc: "Dùng để đựng các loại dược phẩm và bình hồi mana.",
+    source: "Mua từ Dược sư Merlinth ở Làng heo.",
+  },
   "ancient-seed": {
     name: "Hạt giống cổ ngữ",
     desc: "Đem trồng sẽ mọc thành Cây cổ ngữ.",

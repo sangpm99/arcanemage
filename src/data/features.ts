@@ -236,6 +236,7 @@ export const features = [
       { item: "health-potion", price: 20 },
       { item: "arcane-elixir", price: 20 },
       { item: "warding-elixir", price: 20 },
+      { item: "potion-bag", price: 10 },
     ],
   },
   {

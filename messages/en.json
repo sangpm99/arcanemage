@@ -109,7 +109,8 @@
     "colYield": "Yield",
     "colEffect": "Effect",
     "pricePerBottle": "{n} Mana Stones / bottle",
-    "price": "Price"
+    "price": "Price",
+    "pricePerPiece": "{n} Mana Stones each"
   },
   "Story": {
     "eyebrow": "ArcaneMage Wiki",

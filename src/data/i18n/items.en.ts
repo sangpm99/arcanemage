@@ -138,6 +138,11 @@ export default {
     desc: "Attach it to an Ink Tree to collect ink.",
     source: "Bought from the Blacksmith in the Pig Village.",
   },
+  "potion-bag": {
+    name: "Potion Bag",
+    desc: "Holds all kinds of potions and mana restoration potions.",
+    source: "Bought from the Apothecary Merlinth in the Pig Village.",
+  },
   "ancient-seed": {
     name: "Ancient Seed",
     desc: "Plant it to grow an Ancient Tree.",

@@ -487,6 +487,11 @@ export const items = [
       ],
     },
   },
+  {
+    id: "potion-bag",
+    category: "general",
+    recipe: { kind: "buy", ingredients: [{ item: "mana-stone", qty: 10 }] },
+  },
   { id: "ancient-seed", category: "general" },
   { id: "ancient-tree", category: "general" },
   { id: "ancient-stone", category: "general" },

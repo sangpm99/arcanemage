@@ -356,6 +356,7 @@ export default {
     },
     wickerbottom: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "Là người quản lý thư viện, nhiều công thức thấp được mở khóa sẵn",
         "Có thể chế tạo sách",
         "Ghét đồ ăn ôi thiu",
@@ -365,6 +366,7 @@ export default {
     },
     woodie: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "Có một chiếc rìu xịn lucy vô hạn độ bền",
         "Có 3 dạng biến hình quái vật nhưng không loại nào dùng được trượng phép",
       ],
@@ -372,6 +374,7 @@ export default {
     },
     wes: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "-25% dame vật lý, +25% sát thương nhận vào, +25% đói nhanh",
         "Chỉ phù hợp với người muốn tăng độ thử thách của game, không phù hợp với người mới",
       ],
@@ -411,6 +414,7 @@ export default {
     },
     warly: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "Đầu bếp có công trình đặc biệt là nồi hầm di động, nấu được nhiều món ăn đặc biệt",
         "Khả năng ghi nhớ món ăn khiến ông bị giảm chỉ số khi ăn lại cùng một món trong một khoảng thời gian",
       ],
@@ -436,6 +440,7 @@ export default {
     },
     wurt: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "Khả năng kháng nước tốt, kết bạn được với người cá, kẻ thù truyền kiếp với heo",
         "Chỉ ăn rau",
         "Có thể xây dựng đội quân người cá càn quét mọi thứ, nhưng cũng có thể gây lag server nếu quá nhiều",
@@ -444,6 +449,7 @@ export default {
     },
     walter: {
       traits: [
+        "Là hệ thiên về hỗ trợ, giảm 25% sát thương cơ bản, nhưng tăng mạnh khả năng buff",
         "Khi bị tổn thương sẽ bị trừ tinh thần",
         "Có chú chó worby hữu dụng với nhiều skill",
         "Sợ ong, x2 dame khi bị ong tấn công",

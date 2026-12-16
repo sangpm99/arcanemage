@@ -356,6 +356,7 @@ export default {
     },
     wickerbottom: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "A librarian who starts with many basic crafting recipes unlocked.",
         "Can craft magical books.",
         "Dislikes spoiled food.",
@@ -365,6 +366,7 @@ export default {
     },
     woodie: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "Wields Lucy, an exceptional axe with unlimited durability.",
         "Can transform into three different creatures, but cannot use magic staves in any of those forms.",
       ],
@@ -372,6 +374,7 @@ export default {
     },
     wes: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "Deals 25% less physical damage, takes 25% more damage, and gets hungry 25% faster.",
         "Best suited for players seeking an extra challenge, not beginners.",
       ],
@@ -409,6 +412,7 @@ export default {
     },
     warly: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "A chef with a portable crock pot and a range of unique recipes.",
         "Remembers meals he has eaten, suffering stat penalties if he eats the same dish again too soon.",
       ],
@@ -436,6 +440,7 @@ export default {
     },
     wurt: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "Highly resistant to wetness, can befriend Merms, and is a sworn enemy of Pigs.",
         "Can only eat vegetables.",
         "Can raise a Merm army capable of overwhelming anything, though too many Merms may cause server lag.",
@@ -444,6 +449,7 @@ export default {
     },
     walter: {
       traits: [
+        "A support-focused element: 25% less base damage, but much stronger buffs.",
         "Loses Sanity when taking damage.",
         "Travels with Woby, a helpful companion with several abilities.",
         "Afraid of bees and takes double damage from their attacks.",

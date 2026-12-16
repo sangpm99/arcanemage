@@ -56,7 +56,7 @@ export default {
         },
         barkArmor: {
           name: "Bark Armor",
-          desc: "Bao bọc người chơi được chọn bằng lớp giáp cây trong 20 giây, giảm 80% sát thương phải nhận.",
+          desc: "Bao bọc người chơi được chọn bằng lớp giáp cây trong 20 giây, có 75 độ bền.",
         },
         sustenance: {
           name: "Sustenance",
@@ -113,7 +113,7 @@ export default {
         },
         frostShield: {
           name: "Frost Shield",
-          desc: "Bao phủ người chơi được chọn bằng màn nước trong 20 giây, giảm 80% sát thương phải nhận.",
+          desc: "Bao phủ người chơi được chọn bằng màn nước trong 20 giây, có 150 độ bền.",
         },
         aquaBlast: {
           name: "Aqua Blast",
@@ -188,7 +188,7 @@ export default {
         },
         stoneShield: {
           name: "Stone Shield",
-          desc: "Tạo khiên đá bao quanh bản thân trong 20 giây, giảm 80% sát thương phải nhận.",
+          desc: "Tạo khiên đá bao quanh bản thân trong 20 giây, có 150 độ bền.",
         },
         earthquake: {
           name: "Earthquake",
@@ -232,7 +232,7 @@ export default {
         },
         holyShield: {
           name: "Holy Shield",
-          desc: "Bao bọc người chơi được chọn bằng khiên ánh sáng trong 20 giây, giảm 80% sát thương phải nhận.",
+          desc: "Bao bọc người chơi được chọn bằng khiên ánh sáng trong 20 giây, có 75 độ bền.",
         },
         purify: {
           name: "Purify",

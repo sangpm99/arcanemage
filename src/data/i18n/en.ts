@@ -56,7 +56,7 @@ export default {
         },
         barkArmor: {
           name: "Bark Armor",
-          desc: "Cover the selected player in bark armor for 20 seconds, reducing incoming damage by 80%.",
+          desc: "Cover the selected player in bark armor for 20 seconds, with 75 durability.",
         },
         sustenance: {
           name: "Sustenance",
@@ -113,7 +113,7 @@ export default {
         },
         frostShield: {
           name: "Frost Shield",
-          desc: "Surround the selected player with a protective veil of water for 20 seconds, reducing incoming damage by 80%.",
+          desc: "Surround the selected player with a protective veil of water for 20 seconds, with 150 durability.",
         },
         aquaBlast: {
           name: "Aqua Blast",
@@ -188,7 +188,7 @@ export default {
         },
         stoneShield: {
           name: "Stone Shield",
-          desc: "Surround yourself with a stone shield for 20 seconds, reducing incoming damage by 80%.",
+          desc: "Surround yourself with a stone shield for 20 seconds, with 150 durability.",
         },
         earthquake: {
           name: "Earthquake",
@@ -232,7 +232,7 @@ export default {
         },
         holyShield: {
           name: "Holy Shield",
-          desc: "Surround the selected player with a shield of light for 20 seconds, reducing incoming damage by 80%.",
+          desc: "Surround the selected player with a shield of light for 20 seconds, with 75 durability.",
         },
         purify: {
           name: "Purify",

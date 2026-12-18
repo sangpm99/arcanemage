@@ -161,8 +161,8 @@ export default {
     source: "Bring a Bucket of Ink to the Apothecary Merlinth in the Pig Village.",
   },
   "potion-bag": {
-    name: "Potion Bag",
-    desc: "Holds all kinds of potions and mana restoration potions.",
+    name: "Magic Bag",
+    desc: "Holds Mana Stones, Dark Mana Stones, all kinds of potions and mana restoration potions.",
     source: "Bought from the Apothecary Merlinth in the Pig Village.",
   },
   "ancient-seed": {

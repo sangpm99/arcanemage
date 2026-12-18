@@ -161,8 +161,8 @@ export default {
     source: "Mang Xô mực đến Dược sư Merlinth ở Làng heo để bà chế.",
   },
   "potion-bag": {
-    name: "Túi dược phẩm",
-    desc: "Dùng để đựng các loại dược phẩm và bình hồi mana.",
+    name: "Túi ma pháp",
+    desc: "Dùng để đựng ma thạch, hắc ma thạch, các loại dược phẩm và bình hồi mana.",
     source: "Mua từ Dược sư Merlinth ở Làng heo.",
   },
   "ancient-seed": {

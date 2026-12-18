@@ -165,6 +165,13 @@ export default {
     desc: "Holds Mana Stones, Dark Mana Stones, all kinds of potions and mana restoration potions.",
     source: "Bought from the Apothecary Merlinth in the Pig Village.",
   },
+  "arcane-chest": {
+    name: "Arcane Chest",
+    desc: "A chest with 12 item slots. Each player who opens it sees their own private storage, so no one can take anyone else's items.",
+    notes: [
+      "You can build several Arcane Chests, but they are all linked, so each player has at most 12 private slots",
+    ],
+  },
   "ancient-seed": {
     name: "Ancient Seed",
     desc: "Plant it to grow an Ancient Tree.",

@@ -165,6 +165,13 @@ export default {
     desc: "Dùng để đựng ma thạch, hắc ma thạch, các loại dược phẩm và bình hồi mana.",
     source: "Mua từ Dược sư Merlinth ở Làng heo.",
   },
+  "arcane-chest": {
+    name: "Arcane Chest",
+    desc: "Rương có 12 slot đồ. Mỗi người mở ra là một kho chứa đồ riêng của người đó, không ai lấy được đồ của ai.",
+    notes: [
+      "Có thể xây nhiều Arcane Chest, nhưng các rương thông với nhau nên mỗi người chỉ có tối đa 12 slot đồ riêng",
+    ],
+  },
   "ancient-seed": {
     name: "Hạt giống cổ ngữ",
     desc: "Đem trồng sẽ mọc thành Cây cổ ngữ.",

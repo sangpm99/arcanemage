@@ -214,9 +214,11 @@ export default function FeatureCard({
             <FeatureMedia feature={feature} />
 
             <div className="px-2 pb-3 sm:px-3 lg:py-2 lg:pl-0 lg:pr-4">
-              <p className="text-[15px] leading-relaxed text-slate-300">
-                {feature.desc}
-              </p>
+              {feature.desc && (
+                <p className="text-[15px] leading-relaxed text-slate-300">
+                  {feature.desc}
+                </p>
+              )}
 
               {/* Các ô hiệu ứng */}
               {feature.perks.length > 0 && (
@@ -269,7 +271,7 @@ export default function FeatureCard({
                     key={s.id}
                     feature={feature}
                     section={s}
-                    className="mt-5"
+                    className={feature.desc ? "mt-5" : ""}
                   />
                 ))}
             </div>

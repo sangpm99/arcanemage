@@ -44,6 +44,7 @@ export default function FeatureList({
             ...f.quests.flatMap((q) => [q.name, q.reward.name, ...q.needs]),
             ...f.potions.flatMap((p) => [p.name, p.recipe, p.effect]),
             ...f.wares.flatMap((w) => [w.name, w.desc]),
+            ...f.places.map((p) => p.name),
           ].join(" ")
         )
       ),

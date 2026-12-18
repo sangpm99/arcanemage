@@ -256,4 +256,38 @@ export default {
       info: { title: "Thông tin món hàng", points: [] },
     },
   },
+  "skull-island": {
+    title: "Đảo đầu lâu",
+    tagline: "Nơi bóng tối ngự trị, không dành cho kẻ yếu",
+    desc: "",
+    perks: {},
+    sections: {
+      intro: {
+        title: "Giới thiệu",
+        points: [
+          "Khi người chơi thu thập đủ 3 vật phẩm bị nguyền và mở Vết nứt vực thẳm, mọi quái trên thế giới bị lời nguyền ảnh hưởng và tăng thêm độ khó.",
+          "Lối vào Vết nứt vực thẳm sẽ được mở ra, người chơi có thể tiến vào đó để tới Đảo đầu lâu.",
+        ],
+      },
+      islands: {
+        title: "Các đảo phụ",
+        points: [
+          "Đảo đầu lâu có 3 đảo phụ, nơi cư ngụ của những quái vật mạnh mẽ.",
+          "Hãy đi cùng đồng đội và trang bị những đồ mạnh mẽ.",
+          "Quái vật trên đảo sẽ rơi ra Hắc ma thạch, nguyên liệu quý hiếm để khảm trang bị.",
+        ],
+      },
+      portal: {
+        title: "Giải mã bệ đá dịch chuyển",
+        points: [
+          "Để đến được các đảo phụ này, bạn cần giải mã bệ đá dịch chuyển với 3 mã tương ứng.",
+        ],
+      },
+    },
+    places: {
+      night: "Đảo bóng đêm",
+      ash: "Đảo tro tàn",
+      miasma: "Đảo chướng khí",
+    },
+  },
 } satisfies FeatureMessages;

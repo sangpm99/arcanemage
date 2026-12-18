@@ -56,7 +56,10 @@ export type FeatureIconName =
   | "anvil"
   | "pin"
   | "cart"
-  | "info";
+  | "info"
+  | "flame"
+  | "mist"
+  | "portal";
 
 /** Màu icon của từng ô hiệu ứng */
 export type Tone = "red" | "orange" | "blue" | "green" | "purple" | "gold";
@@ -84,7 +87,7 @@ export type Pet = {
  * - image: ảnh nhỏ bên phải (tên file trên R2, không đuôi), chưa có ảnh thì hiện icon
  * - block: nội dung đặc biệt sau gạch đầu dòng
  *   (quests: bảng nhiệm vụ · shop: danh sách giá Ma thạch · potions: bảng thuốc
- *    · wares: thẻ món hàng kèm giá · wareInfo: mô tả món hàng)
+ *    · wares: thẻ món hàng kèm giá · wareInfo: mô tả món hàng · places: ô địa điểm)
  * - span: "tall" chiếm 2 hàng, "full" chiếm cả chiều ngang
  * - hero: đặt khối ở cột bên phải ảnh minh họa (thay cho các ô hiệu ứng)
  */
@@ -93,7 +96,7 @@ export type FeatureSection = {
   icon: FeatureIconName;
   tone: Tone;
   image?: string;
-  block?: "quests" | "shop" | "potions" | "wares" | "wareInfo";
+  block?: "quests" | "shop" | "potions" | "wares" | "wareInfo" | "places";
   span?: "tall" | "full";
   hero?: boolean;
 };
@@ -106,6 +109,9 @@ export type Quest = {
   tone: Tone;
   reward: ItemId;
 };
+
+/** Địa điểm (ví dụ các đảo phụ), tên nằm ở file chữ */
+export type Place = { id: string; icon: FeatureIconName; tone: Tone };
 
 /** Món bán trong cửa hàng, giá tính bằng Ma thạch */
 export type ShopEntry = { item: ItemId; price: number };
@@ -125,6 +131,7 @@ export type FeatureBase = {
   shop?: readonly ShopEntry[];
   /** món NPC bán: giá + mô tả lấy từ trang Vật phẩm (công thức kind "buy") */
   wares?: readonly ItemId[];
+  places?: readonly Place[];
 };
 
 /* Thứ tự trong mảng = thứ tự hiển thị */
@@ -252,6 +259,24 @@ export const features = [
       { id: "info", icon: "info", tone: "gold", image: "ink-tree", block: "wareInfo" },
     ],
     wares: ["ink-bucket", "arcane-chest-blueprint"],
+  },
+  {
+    id: "skull-island",
+    icon: "skull",
+    category: "pve",
+    theme: "arcane",
+    perks: [],
+    sectionCols: 2,
+    sections: [
+      { id: "intro", icon: "book", tone: "gold", hero: true },
+      { id: "islands", icon: "pin", tone: "gold", block: "places" },
+      { id: "portal", icon: "portal", tone: "gold" },
+    ],
+    places: [
+      { id: "night", icon: "moon", tone: "purple" },
+      { id: "ash", icon: "flame", tone: "orange" },
+      { id: "miasma", icon: "mist", tone: "green" },
+    ],
   },
 ] as const satisfies readonly FeatureBase[];
 

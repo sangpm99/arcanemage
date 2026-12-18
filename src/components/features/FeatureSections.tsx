@@ -58,11 +58,13 @@ export function SectionBox({
       className={`rounded-xl border border-white/10 bg-black/25 p-4 ${className}`}
     >
       <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-bold text-[#f8cf6a]">
-        <FeatureIcon
-          name={s.icon}
-          className={`size-6 shrink-0 drop-shadow-[0_0_6px_currentColor] ${TONE_CLASS[s.tone]}`}
-        />
-        {s.title}
+        <span className="flex min-w-0 items-center gap-2.5">
+          <FeatureIcon
+            name={s.icon}
+            className={`size-6 shrink-0 drop-shadow-[0_0_6px_currentColor] ${TONE_CLASS[s.tone]}`}
+          />
+          <span className="min-w-0">{s.title}</span>
+        </span>
         {s.badge && (
           <span className="rounded-lg border border-violet-400/40 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-100">
             {s.badge}
@@ -93,6 +95,7 @@ export function SectionBox({
           {s.block === "potions" && <PotionTable potions={feature.potions} />}
           {s.block === "wares" && <Wares wares={feature.wares} />}
           {s.block === "wareInfo" && <WareInfo wares={feature.wares} />}
+          {s.block === "places" && <Places places={feature.places} />}
         </div>
 
         {s.image && (
@@ -182,6 +185,25 @@ function Wares({ wares }: { wares: Feature["wares"] }) {
               );
             })}
           </ul>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Các địa điểm dạng ô: icon + tên */
+function Places({ places }: { places: Feature["places"] }) {
+  return (
+    <ul className="mt-4 grid grid-cols-3 gap-2.5">
+      {places.map((p) => (
+        <li key={p.id} className="perk-tile group/perk">
+          <FeatureIcon
+            name={p.icon}
+            className={`mx-auto size-9 drop-shadow-[0_0_8px_currentColor] transition-transform duration-300 group-hover/perk:-translate-y-0.5 group-hover/perk:scale-110 ${TONE_CLASS[p.tone]}`}
+          />
+          <span className="mt-2 block text-[13px] font-bold leading-snug text-[#f8cf6a]">
+            {p.name}
+          </span>
         </li>
       ))}
     </ul>

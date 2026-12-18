@@ -259,6 +259,27 @@ const PATHS: Record<FeatureIconName, React.ReactNode> = {
       <circle cx="17" cy="19" r="1.6" />
     </>
   ),
+  flame: (
+    <path
+      {...soft}
+      d="M12 2.5c.5 3.5 6.5 6 6.5 12a6.5 6.5 0 0 1-13 0c0-2.5 1.2-4.2 2.5-5.5.2 1.8 1 2.8 2 3.2-.5-3.7.2-7.2 2-9.7z"
+    />
+  ),
+  /* chướng khí */
+  mist: (
+    <>
+      <path {...soft} d="M7 13a4 4 0 1 1 .8-7.9 5 5 0 0 1 9.4 1.4A3.3 3.3 0 0 1 17 13z" />
+      <path d="M4 16.5h12M8 20h12" />
+    </>
+  ),
+  /* bệ đá dịch chuyển */
+  portal: (
+    <>
+      <ellipse {...soft} cx="12" cy="10" rx="6" ry="7.5" />
+      <path d="M12 7a3 3 0 1 1-2.5 4.5" />
+      <path d="M4 21h16M6.5 18h11" />
+    </>
+  ),
   info: (
     <>
       <circle {...soft} cx="12" cy="12" r="9.5" />

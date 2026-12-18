@@ -255,4 +255,38 @@ export default {
       info: { title: "Item details", points: [] },
     },
   },
+  "skull-island": {
+    title: "Skull Island",
+    tagline: "Where darkness reigns, no place for the weak",
+    desc: "",
+    perks: {},
+    sections: {
+      intro: {
+        title: "Introduction",
+        points: [
+          "Once players collect all 3 cursed items and open the Abyssal Rift, every monster in the world is affected by the curse and becomes harder to fight.",
+          "The entrance to the Abyssal Rift opens, and players can go through it to reach Skull Island.",
+        ],
+      },
+      islands: {
+        title: "Side islands",
+        points: [
+          "Skull Island has 3 side islands, home to powerful monsters.",
+          "Go with teammates and bring strong gear.",
+          "Monsters on the islands drop Dark Mana Stones, a rare material used to socket gear.",
+        ],
+      },
+      portal: {
+        title: "Decoding the teleport pedestal",
+        points: [
+          "To reach these side islands, you need to decode the teleport pedestal with the 3 matching codes.",
+        ],
+      },
+    },
+    places: {
+      night: "Night Island",
+      ash: "Ash Island",
+      miasma: "Miasma Island",
+    },
+  },
 } satisfies FeatureMessages;

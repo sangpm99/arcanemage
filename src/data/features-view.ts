@@ -9,6 +9,7 @@ import {
   type FeatureSection,
   type Perk,
   type Pet,
+  type Place,
   type Quest,
 } from "./features";
 import { elements } from "./elements";
@@ -68,6 +69,7 @@ export type Feature = {
   shop: { item: ItemRef; price: number }[];
   potions: FeaturePotion[];
   wares: FeatureWare[];
+  places: (Place & { name: string })[];
 };
 
 const dict: Record<Locale, FeatureMessages> = { vi, en };
@@ -81,6 +83,7 @@ type AnyText = {
   pets?: Record<string, PetText>;
   sections?: Record<string, SectionText>;
   quests?: Record<string, QuestText>;
+  places?: Record<string, string>;
 };
 
 const ingredientText = (ing: ResolvedIngredient) => {
@@ -161,6 +164,10 @@ export function getFeatures(locale: Locale): Feature[] {
         price: s.price,
       })),
       potions: sections.some((s) => s.block === "potions") ? potions : [],
+      places: (base.places ?? []).map((p) => ({
+        ...p,
+        name: text.places![p.id],
+      })),
       wares: (base.wares ?? []).map((id) => {
         const item = itemById.get(id);
         if (!item) throw new Error(`[features] Không tìm thấy vật phẩm "${id}"`);

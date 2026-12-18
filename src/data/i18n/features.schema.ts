@@ -34,19 +34,26 @@ type QuestTexts<F> = F extends {
 }
   ? { quests: Record<Q, QuestText> }
   : unknown;
+type PlaceTexts<F> = F extends {
+  places: readonly { id: infer L extends string }[];
+}
+  ? { places: Record<L, string> }
+  : unknown;
 
 /**
  * Bắt buộc có đủ chữ cho mọi tính năng, mọi ô hiệu ứng, mọi thú,
- * mọi khối quy tắc, mọi nhiệm vụ, thiếu là TypeScript báo lỗi.
+ * mọi khối quy tắc, mọi nhiệm vụ, mọi địa điểm, thiếu là TypeScript báo lỗi.
  */
 export type FeatureMessages = {
   [F in FeatureDef as F["id"]]: {
     title: string;
     /** dòng phụ luôn hiện ở đầu thẻ, kể cả khi thu gọn */
     tagline: string;
+    /** đoạn mô tả cạnh ảnh, để "" nếu đã có khối hero thay thế */
     desc: string;
     perks: Record<F["perks"][number]["id"], PerkText>;
   } & PetTexts<F> &
     SectionTexts<F> &
-    QuestTexts<F>;
+    QuestTexts<F> &
+    PlaceTexts<F>;
 };

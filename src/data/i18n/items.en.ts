@@ -125,6 +125,13 @@ export default {
     source:
       "Dropped by minibosses, bosses, regular monsters during a blood moon, and in dungeons. Also has a 50% chance to drop from monsters wearing a magic hat.",
   },
+  "dark-mana-stone": {
+    name: "Dark Mana Stone",
+    desc: "A rare magical material.",
+    notes: ["Give 1 to Merlinth to instantly finish brewing an Ink Bottle"],
+    source:
+      "Open the Abyssal Rift, go down to the 3 islands linked to Skull Island and defeat the monsters there.",
+  },
   "magic-cauldron": {
     name: "Magic Cauldron",
     desc: "Where potions are brewed. Put the right ingredients into the cauldron to brew a potion.",
@@ -141,6 +148,11 @@ export default {
   "filled-ink-bucket": {
     name: "Bucket of Ink",
     desc: "A bucket filled with ink from an Ink Tree. Bring it to Merlinth and she will make an Ink Bottle.",
+    notes: [
+      "Merlinth needs 2 Buckets of Ink to brew 1 Ink Bottle, and each bottle takes 1 minute",
+      "You can hand her up to 10 buckets to brew continuously instead of 2 at a time",
+      "Give her 1 Dark Mana Stone to finish brewing instantly",
+    ],
     source: "Attach an Ink Bucket to an Ink Tree and wait for it to fill.",
   },
   "ink-bottle": {

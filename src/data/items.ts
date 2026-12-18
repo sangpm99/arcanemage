@@ -462,6 +462,7 @@ export const items = [
 
   /* ===== Tổng hợp ===== */
   { id: "mana-stone", category: "general" },
+  { id: "dark-mana-stone", category: "general" },
   {
     id: "magic-cauldron",
     category: "general",
@@ -491,7 +492,7 @@ export const items = [
   {
     id: "ink-bottle",
     category: "general",
-    recipe: { kind: "craft", ingredients: [{ item: "filled-ink-bucket" }] },
+    recipe: { kind: "craft", ingredients: [{ item: "filled-ink-bucket", qty: 2 }] },
   },
   {
     id: "potion-bag",

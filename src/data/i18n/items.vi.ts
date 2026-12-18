@@ -125,6 +125,13 @@ export default {
     source:
       "Rơi ra khi giết miniboss, boss, quái thường vào đêm trăng máu hoặc trong hầm ngục. Và có tỉ lệ 50% rơi ra khi giết quái đội mũ phép thuật",
   },
+  "dark-mana-stone": {
+    name: "Hắc ma thạch",
+    desc: "Nguyên liệu ma thuật quý hiếm.",
+    notes: ["Đưa 1 viên cho Merlinth để hoàn thành ngay việc nấu lọ mực"],
+    source:
+      "Mở Vết nứt vực thẳm, đi xuống 3 đảo được liên kết với đảo đầu lâu rồi tiêu diệt quái dưới đó.",
+  },
   "magic-cauldron": {
     name: "Vạc ma thuật",
     desc: "Nơi nấu các dược phẩm. Bỏ nguyên liệu đúng công thức vào vạc để nấu thuốc.",
@@ -141,6 +148,11 @@ export default {
   "filled-ink-bucket": {
     name: "Xô mực",
     desc: "Xô đã được lấy đầy mực từ Ink Tree. Mang nó đến Merlinth để bà chế lọ mực.",
+    notes: [
+      "Merlinth cần 2 xô mực để nấu 1 lọ mực, mỗi lọ mất 1 phút",
+      "Có thể đưa tới 10 xô mực để bà nấu liên tục, không cần đưa từng 2 xô một",
+      "Đưa bà 1 Hắc ma thạch để hoàn thành việc nấu ngay lập tức",
+    ],
     source: "Gắn Xô lấy mực lên Ink Tree và chờ đầy mực.",
   },
   "ink-bottle": {

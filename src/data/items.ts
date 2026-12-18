@@ -487,6 +487,12 @@ export const items = [
       ],
     },
   },
+  { id: "filled-ink-bucket", category: "general" },
+  {
+    id: "ink-bottle",
+    category: "general",
+    recipe: { kind: "craft", ingredients: [{ item: "filled-ink-bucket" }] },
+  },
   {
     id: "potion-bag",
     category: "general",

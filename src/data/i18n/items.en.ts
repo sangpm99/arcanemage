@@ -138,6 +138,16 @@ export default {
     desc: "Attach it to an Ink Tree to collect ink.",
     source: "Bought from the Blacksmith in the Pig Village.",
   },
+  "filled-ink-bucket": {
+    name: "Bucket of Ink",
+    desc: "A bucket filled with ink from an Ink Tree. Bring it to Merlinth and she will make an Ink Bottle.",
+    source: "Attach an Ink Bucket to an Ink Tree and wait for it to fill.",
+  },
+  "ink-bottle": {
+    name: "Ink Bottle",
+    desc: "Bring it to the anvil in the Blacksmith House to socket gems into your gear.",
+    source: "Bring a Bucket of Ink to the Apothecary Merlinth in the Pig Village.",
+  },
   "potion-bag": {
     name: "Potion Bag",
     desc: "Holds all kinds of potions and mana restoration potions.",

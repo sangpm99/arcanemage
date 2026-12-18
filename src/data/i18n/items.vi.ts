@@ -138,6 +138,16 @@ export default {
     desc: "Gắn lên Ink Tree để hứng mực.",
     source: "Mua từ Thợ rèn ở Làng heo.",
   },
+  "filled-ink-bucket": {
+    name: "Xô mực",
+    desc: "Xô đã được lấy đầy mực từ Ink Tree. Mang nó đến Merlinth để bà chế lọ mực.",
+    source: "Gắn Xô lấy mực lên Ink Tree và chờ đầy mực.",
+  },
+  "ink-bottle": {
+    name: "Lọ mực",
+    desc: "Mang tới đe rèn trong Blacksmith House để khảm ngọc trang bị.",
+    source: "Mang Xô mực đến Dược sư Merlinth ở Làng heo để bà chế.",
+  },
   "potion-bag": {
     name: "Túi dược phẩm",
     desc: "Dùng để đựng các loại dược phẩm và bình hồi mana.",

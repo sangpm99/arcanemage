@@ -167,10 +167,15 @@ export default {
   },
   "arcane-chest": {
     name: "Arcane Chest",
-    desc: "A chest with 12 item slots. Each player who opens it sees their own private storage, so no one can take anyone else's items.",
+    desc: "A chest with 12 item slots. Each player who opens it sees their own private storage, so no one can take anyone else's items. Its crafting recipe is sold by the Blacksmith.",
     notes: [
       "You can build several Arcane Chests, but they are all linked, so each player has at most 12 private slots",
     ],
+  },
+  "arcane-chest-blueprint": {
+    name: "Arcane Chest Blueprint",
+    desc: "Teaches you how to craft the Arcane Chest.",
+    source: "Bought from the Blacksmith in the Pig Village.",
   },
   "ancient-seed": {
     name: "Ancient Seed",

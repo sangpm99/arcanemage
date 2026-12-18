@@ -167,10 +167,15 @@ export default {
   },
   "arcane-chest": {
     name: "Arcane Chest",
-    desc: "Rương có 12 slot đồ. Mỗi người mở ra là một kho chứa đồ riêng của người đó, không ai lấy được đồ của ai.",
+    desc: "Rương có 12 slot đồ. Mỗi người mở ra là một kho chứa đồ riêng của người đó, không ai lấy được đồ của ai. Công thức chế tạo được mở bán tại Thợ rèn.",
     notes: [
       "Có thể xây nhiều Arcane Chest, nhưng các rương thông với nhau nên mỗi người chỉ có tối đa 12 slot đồ riêng",
     ],
+  },
+  "arcane-chest-blueprint": {
+    name: "Bản thảo Arcane Chest",
+    desc: "Dùng để học công thức chế tạo Arcane Chest.",
+    source: "Mua từ Thợ rèn ở Làng heo.",
   },
   "ancient-seed": {
     name: "Hạt giống cổ ngữ",

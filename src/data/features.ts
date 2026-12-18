@@ -251,7 +251,7 @@ export const features = [
       { id: "shop", icon: "cart", tone: "gold", block: "wares" },
       { id: "info", icon: "info", tone: "gold", image: "ink-tree", block: "wareInfo" },
     ],
-    wares: ["ink-bucket"],
+    wares: ["ink-bucket", "arcane-chest-blueprint"],
   },
 ] as const satisfies readonly FeatureBase[];
 

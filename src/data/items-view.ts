@@ -72,7 +72,7 @@ export function getItems(locale: Locale): Item[] {
     return {
       id,
       name: text.name,
-      image: itemImage(id),
+      image: itemImage(base.image ?? id),
       category: base.category,
     };
   };

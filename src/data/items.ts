@@ -97,6 +97,8 @@ export type ItemStats = {
 export type ItemBase = {
   id: string;
   category: ItemCategory;
+  /** tên ảnh trên R2 (không đuôi) khi dùng chung ảnh, bỏ trống = theo id */
+  image?: string;
   stats?: ItemStats;
   recipe?: Recipe;
   /** mở khóa 3 kỹ năng của bậc này */
@@ -108,6 +110,9 @@ export type ItemBase = {
 const STAFF_HIGH = { attack: 136, armorPen: 45, moveSpeed: 25 };
 const STAFF_SUPER = { attack: 158, armorPen: 45, moveSpeed: 25 };
 const STAFF_DIVINE = { attack: 200, armorPen: 45, moveSpeed: 35 };
+
+/** Mọi bản thảo dùng chung một ảnh: blueprint.webp */
+const BLUEPRINT_IMAGE = "blueprint";
 
 /* Thứ tự trong mảng = thứ tự hiển thị trên lưới */
 export const items = [
@@ -500,6 +505,12 @@ export const items = [
     recipe: { kind: "buy", ingredients: [{ item: "mana-stone", qty: 10 }] },
   },
   { id: "arcane-chest", category: "general" },
+  {
+    id: "arcane-chest-blueprint",
+    category: "general",
+    image: BLUEPRINT_IMAGE,
+    recipe: { kind: "buy", ingredients: [{ item: "mana-stone", qty: 10 }] },
+  },
   { id: "ancient-seed", category: "general" },
   { id: "ancient-tree", category: "general" },
   { id: "ancient-stone", category: "general" },
